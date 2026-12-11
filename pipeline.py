@@ -72,7 +72,7 @@ def transform(df, report_month):
     summary = summary.sort_values(["month", "revenue"], ascending=[True, False])
     return summary
 
-
+# this is the load function
 def load(summary, settings):
     out_dir = Path(settings["OUTPUT_DIR"])
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -81,7 +81,7 @@ def load(summary, settings):
     summary.to_csv(out_file, index=False)
     print(f"Wrote {len(summary)} rows to {out_file}")
 
-
+# this is the main function
 def main():
     settings = get_settings()
     payments = extract(settings)
