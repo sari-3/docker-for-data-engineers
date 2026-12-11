@@ -63,7 +63,7 @@ def transform(df, report_month):
         print(f"Kept {len(df)} payments for {report_month}")
     summary = (
         df.groupby(["month", "category"], as_index=False)
-        .agg(revenue=("amount", "sum"), rentals=("payment_id", "count"))
+        .agg(revenue=("amount", "mean"), rentals=("payment_id", "count"))
     )
     summary = summary.assign(
         revenue=summary["revenue"].astype(float).round(2),
